@@ -2,7 +2,7 @@
 #+OPTIONS: toc:nil num:nil
 
 * Welcome
-Hi! I'm Amir Mohammad, a first year *electrical engineering* student. I enjoy exploring *computer science*, *mathematics* and *low level programming*. My greatest passions in life are learning, building and sharing. This is my personal blog.
+Hi! I’m Amir Mohammad, a second-year *electrical engineering* student interested in embedded systems and robotics. I like figuring out how things work, from the code on a microcontroller to the algorithms behind it. Here I share programming notes, workshop write-ups, and what I’m reading.
 
 * Navigation
 - [[file:about.org][About Me]]

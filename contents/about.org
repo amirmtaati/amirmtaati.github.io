@@ -2,9 +2,9 @@
 #+OPTIONS: toc:nil num:nil
 
 * About Me
-Hi, I’m Amir Mohammad. I'm a first year *electrical engineering* student. I’m passionate about *computer science*, *mathematics*, and building things from scratch.
+I’m Amir Mohammad, a second-year *electrical engineering* student. I’m especially interested in embedded systems and autonomous robots. One question that draws me to robotics is how a robot turns a sensor reading into its next move.
 
-I first got into programming out of curiosity, and over time I discovered a love for both the theory and practice of computing. Studying /combinatorics/, /algorithms/, and /data structures/ in highschool also helped me discover my passion for mathematics and computer science. Later I decided to study electrical engineering since I also love physics and building real-world devices. I also enjoy *low-level programming*, working with languages like *C++*, *C*, and *Go*. Alongside coding, I enjoy reading books, meditating, and taking long walks.
+I first got into programming out of curiosity, and over time I discovered a love for both the theory and practice of computing. Studying /combinatorics/, /algorithms/, and /data structures/ in high school also helped me discover my passion for mathematics and computer science. Later I decided to study electrical engineering since I also love physics and building real-world devices. I also enjoy *low-level programming*, working with languages like *C++*, *C*, and *Go*. Alongside coding, I enjoy reading books, meditating, and taking long walks.
 
 My greatest passions are learning, building, and sharing. This blog is where I document my journey in engineering, reflect on what I discover, and share projects and ideas that excite me.
 
