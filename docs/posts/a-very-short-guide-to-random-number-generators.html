@@ -5,55 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>A Very Short Guide to Random Number Generators</title>
 <meta name="generator" content="Org Mode" />
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:ital,wght@0,400..600;1,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"/>
-<link rel="stylesheet" href="/style.css" type="text/css"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%2362785c' stroke-width='9' stroke-linecap='round' stroke-dasharray='178 30' transform='rotate(-70 50 50)'/%3E%3C/svg%3E"/>
-<script>
-  window.MathJax = {
-    tex: {
-      ams: {
-        multlineWidth: '85%'
-      },
-      tags: 'ams',
-      tagSide: 'right',
-      tagIndent: '.8em'
-    },
-    chtml: {
-      scale: 1.0,
-      displayAlign: 'center',
-      displayIndent: '0em'
-    },
-    svg: {
-      scale: 1.0,
-      displayAlign: 'center',
-      displayIndent: '0em'
-    },
-    output: {
-      font: 'mathjax-modern',
-      displayOverflow: 'overflow'
-    }
-  };
-</script>
 
-<script
-  id="MathJax-script"
-  async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
 </head>
 <body>
 <div id="content" class="content">
 <div id="preamble" class="status">
-<nav class="site-nav">
-<a class="brand" href="/index.html">Amir Mohammad</a>
-<div class="nav-links">
+<nav>
+<a href="/index.html">Amir Mohammad</a>
 <a href="/posts/sitemap.html">Posts</a>
 <a href="/about.html">About</a>
 <a href="/reading.html">Reading</a>
 <a href="/contact.html">Contact</a>
-</div>
 </nav>
 <p class="kicker">October 25, 2025</p>
 </div>
@@ -163,7 +125,7 @@ We are usually looking for PRNGs with large period.
 
 <p>
 For context, a toy PRNG might have a period of 255, while a good PRNG
-should have a period of \(2^{31}-1\) or larger.
+should have a period of 2<sup>31</sup>-1 or larger.
 </p></li>
 </ol>
 
@@ -179,28 +141,28 @@ be looking for, let us familiarize ourselves with one such generator.
 <p>
 It is by far one of the most popular PRNGs because of its simplicity and
 efficiency. It was first introduced by D. H. Lehmer in 1949. In order to
-implement this generator, we need four magic numbers: \(m\) the modulus, \(a\)
-the multiplier, \(c\) the increment, \(X_0\) the seed. To produce the desired
+implement this generator, we need four magic numbers: m the modulus, a
+the multiplier, c the increment, X<sub>0</sub> the seed. To produce the desired
 sequence we do as follows:
 </p>
 
 <p>
-\[ X_{n+1} = (aX_n + c) \bmod m \]
+X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m
 </p>
 
 <p>
-One question immediately arises: How do you choose the best values for \(m\),
-\(a\) and \(c\)? There are so many theoretical bases involved in choosing these
+One question immediately arises: How do you choose the best values for m,
+a and c? There are so many theoretical bases involved in choosing these
 magic numbers, which we will not discuss here. Instead, we will use the
 following values:
 </p>
 
 <p>
-\[ a = 16807, \quad c = 0, \quad m = 2^{31} - 1 \]
+a = 16807, c = 0, m = 2<sup>31</sup> - 1
 </p>
 
 <p>
-By doing so we will get a cycle of length \(m\) which is useful for our purposes.
+By doing so we will get a cycle of length m which is useful for our purposes.
 Now let us implement this generator using Python and check out the results.
 </p>
 </div>
@@ -221,33 +183,33 @@ First, let's try with inefficient values to see the pattern:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="org-keyword">from</span> matplotlib <span class="org-keyword">import</span> pyplot <span class="org-keyword">as</span> plt
+<pre class="src src-python">from matplotlib import pyplot as plt
 
-<span class="org-variable-name">seed</span> <span class="org-operator">=</span> 1
-<span class="org-variable-name">a</span> <span class="org-operator">=</span> 126      <span class="org-comment-delimiter"># </span><span class="org-comment">Inefficient value
-</span><span class="org-variable-name">c</span> <span class="org-operator">=</span> 0
-<span class="org-variable-name">m</span> <span class="org-operator">=</span> 255      <span class="org-comment-delimiter"># </span><span class="org-comment">Inefficient value
-</span>
-<span class="org-keyword">def</span> <span class="org-function-name">lcg</span><span class="org-rainbow-delimiters-depth-1">()</span>:
-    <span class="org-keyword">global</span> seed
-    <span class="org-variable-name">seed</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">(</span>a<span class="org-operator">*</span>seed <span class="org-operator">+</span> c<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-operator">%</span> m
-    <span class="org-variable-name">random_number</span> <span class="org-operator">=</span> seed <span class="org-operator">/</span> m
-    <span class="org-keyword">return</span> random_number
+seed = 1
+a = 126      # Inefficient value
+c = 0
+m = 255      # Inefficient value
 
-<span class="org-keyword">def</span> <span class="org-function-name">random_seq</span><span class="org-rainbow-delimiters-depth-1">(</span>n<span class="org-rainbow-delimiters-depth-1">)</span>:
-    <span class="org-variable-name">seq</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">[]</span>
-    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span><span class="org-rainbow-delimiters-depth-1">(</span>n<span class="org-rainbow-delimiters-depth-1">)</span>:
-        seq.append<span class="org-rainbow-delimiters-depth-1">(</span>lcg<span class="org-rainbow-delimiters-depth-2">()</span><span class="org-rainbow-delimiters-depth-1">)</span>
-    <span class="org-keyword">return</span> seq
+def lcg():
+    global seed
+    seed = (a*seed + c) % m
+    random_number = seed / m
+    return random_number
 
-<span class="org-variable-name">random_image</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">[</span>random_seq<span class="org-rainbow-delimiters-depth-2">(</span>300<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span><span class="org-rainbow-delimiters-depth-2">(</span>300<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">]</span>
-plt.imshow<span class="org-rainbow-delimiters-depth-1">(</span>random_image, cmap<span class="org-operator">=</span><span class="org-string">'gray'</span><span class="org-rainbow-delimiters-depth-1">)</span>
-plt.show<span class="org-rainbow-delimiters-depth-1">()</span>
+def random_seq(n):
+    seq = []
+    for i in range(n):
+        seq.append(lcg())
+    return seq
+
+random_image = [random_seq(300) for i in range(300)]
+plt.imshow(random_image, cmap='gray')
+plt.show()
 </pre>
 </div>
 
 <p>
-As you can see, these values for \(a\) and \(m\) are inefficient. Thus, we will
+As you can see, these values for a and m are inefficient. Thus, we will
 get a cycle with a short period. You can see this in the bit mask image below.
 </p>
 
@@ -271,27 +233,27 @@ Now let us set the recommended values for the variables mentioned above:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span class="org-variable-name">seed</span> <span class="org-operator">=</span> 1
-<span class="org-variable-name">a</span> <span class="org-operator">=</span> 16807
-<span class="org-variable-name">c</span> <span class="org-operator">=</span> 0
-<span class="org-variable-name">m</span> <span class="org-operator">=</span> 2<span class="org-operator">**</span>31 <span class="org-operator">-</span> 1
+<pre class="src src-python">seed = 1
+a = 16807
+c = 0
+m = 2**31 - 1
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Rest of the code remains the same
-</span><span class="org-keyword">def</span> <span class="org-function-name">lcg</span><span class="org-rainbow-delimiters-depth-1">()</span>:
-    <span class="org-keyword">global</span> seed
-    <span class="org-variable-name">seed</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">(</span>a<span class="org-operator">*</span>seed <span class="org-operator">+</span> c<span class="org-rainbow-delimiters-depth-1">)</span> <span class="org-operator">%</span> m
-    <span class="org-variable-name">random_number</span> <span class="org-operator">=</span> seed <span class="org-operator">/</span> m
-    <span class="org-keyword">return</span> random_number
+# Rest of the code remains the same
+def lcg():
+    global seed
+    seed = (a*seed + c) % m
+    random_number = seed / m
+    return random_number
 
-<span class="org-keyword">def</span> <span class="org-function-name">random_seq</span><span class="org-rainbow-delimiters-depth-1">(</span>n<span class="org-rainbow-delimiters-depth-1">)</span>:
-    <span class="org-variable-name">seq</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">[]</span>
-    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span><span class="org-rainbow-delimiters-depth-1">(</span>n<span class="org-rainbow-delimiters-depth-1">)</span>:
-        seq.append<span class="org-rainbow-delimiters-depth-1">(</span>lcg<span class="org-rainbow-delimiters-depth-2">()</span><span class="org-rainbow-delimiters-depth-1">)</span>
-    <span class="org-keyword">return</span> seq
+def random_seq(n):
+    seq = []
+    for i in range(n):
+        seq.append(lcg())
+    return seq
 
-<span class="org-variable-name">random_image</span> <span class="org-operator">=</span> <span class="org-rainbow-delimiters-depth-1">[</span>random_seq<span class="org-rainbow-delimiters-depth-2">(</span>300<span class="org-rainbow-delimiters-depth-2">)</span> <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span><span class="org-rainbow-delimiters-depth-2">(</span>300<span class="org-rainbow-delimiters-depth-2">)</span><span class="org-rainbow-delimiters-depth-1">]</span>
-plt.imshow<span class="org-rainbow-delimiters-depth-1">(</span>random_image, cmap<span class="org-operator">=</span><span class="org-string">'gray'</span><span class="org-rainbow-delimiters-depth-1">)</span>
-plt.show<span class="org-rainbow-delimiters-depth-1">()</span>
+random_image = [random_seq(300) for i in range(300)]
+plt.imshow(random_image, cmap='gray')
+plt.show()
 </pre>
 </div>
 

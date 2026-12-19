@@ -64,7 +64,7 @@ pass certain tests. Here is a short list of them:
    We are usually looking for PRNGs with large period.
 
    For context, a toy PRNG might have a period of 255, while a good PRNG
-   should have a period of $2^{31}-1$ or larger.
+   should have a period of @@html:2<sup>31</sup>-1@@ or larger.
 
 Now that we have understood what PRNGs are and what attributes we should
 be looking for, let us familiarize ourselves with one such generator.
@@ -73,20 +73,20 @@ be looking for, let us familiarize ourselves with one such generator.
 
 It is by far one of the most popular PRNGs because of its simplicity and
 efficiency. It was first introduced by D. H. Lehmer in 1949. In order to
-implement this generator, we need four magic numbers: $m$ the modulus, $a$
-the multiplier, $c$ the increment, $X_0$ the seed. To produce the desired
+implement this generator, we need four magic numbers: m the modulus, a
+the multiplier, c the increment, @@html:X<sub>0</sub>@@ the seed. To produce the desired
 sequence we do as follows:
 
-\[ X_{n+1} = (aX_n + c) \bmod m \]
+@@html:X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m@@
 
-One question immediately arises: How do you choose the best values for $m$,
-$a$ and $c$? There are so many theoretical bases involved in choosing these
+One question immediately arises: How do you choose the best values for m,
+a and c? There are so many theoretical bases involved in choosing these
 magic numbers, which we will not discuss here. Instead, we will use the
 following values:
 
-\[ a = 16807, \quad c = 0, \quad m = 2^{31} - 1 \]
+@@html:a = 16807, c = 0, m = 2<sup>31</sup> - 1@@
 
-By doing so we will get a cycle of length $m$ which is useful for our purposes.
+By doing so we will get a cycle of length m which is useful for our purposes.
 Now let us implement this generator using Python and check out the results.
 
 * Implementation
@@ -123,7 +123,7 @@ plt.imshow(random_image, cmap='gray')
 plt.show()
 #+END_SRC
 
-As you can see, these values for $a$ and $m$ are inefficient. Thus, we will
+As you can see, these values for a and m are inefficient. Thus, we will
 get a cycle with a short period. You can see this in the bit mask image below.
 
 #+CAPTION: Bad PRNG output showing visible patterns

@@ -14,7 +14,7 @@
 [[https://cses.fi/problemset/result/14520711/][Problem]]
 
 First of all we need to check whether we can divide numbers 1 to n into two groups with equal sum. This means that we need to be able to divide the sum of 1 to n into two, in other words the sum of 1 to n is even.
-\[ S_n = n * (n + 1) / 2 \]
+@@html:S<sub>n</sub> = n * (n + 1) / 2@@
 
 Later we need to divide them into two groups with equal sum.
 #+BEGIN_SRC C++
@@ -54,7 +54,7 @@ Although not directly related, there is a similar problem in number theory named
 *** DONE Bit Strings
 [[https://cses.fi/problemset/task/1617][Problem]]
 
-The solution to this problem is pretty simple and straight forward. All we need to do is to calculate $2^n$. The problem is that for large n's the
+The solution to this problem is pretty simple and straight forward. All we need to do is to calculate @@html:2<sup>n</sup>@@. The problem is that for large n's the
 solution takes a long time to compute. Therefore we have to implemented an algorithm called [[https://cp-algorithms.com/algebra/binary-exp.html][Binary Exponentiation]] to compute this power in O(log n).
 *** DONE Trailing Zeros
 *** DONE Coin Piles

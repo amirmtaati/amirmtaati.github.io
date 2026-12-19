@@ -1,5 +1,5 @@
 #+TITLE: All Posts
 
-- [[file:build-your-own-lisp.org][Build Your Own Lisp: Understanding How Programming Languages Work]] <span class="post-date">Dec 19, 2025</span>
-- [[file:a-very-short-guide-to-random-number-generators.org][A Very Short Guide to Random Number Generators]] <span class="post-date">Oct 25, 2025</span>
-- [[file:solutions-to-CSES.org][Solutions to CSES Problemset]] <span class="post-date">Sep 28, 2025</span>
+- [[file:build-your-own-lisp.org][Build Your Own Lisp: Understanding How Programming Languages Work]] (Dec 19, 2025)
+- [[file:a-very-short-guide-to-random-number-generators.org][A Very Short Guide to Random Number Generators]] (Oct 25, 2025)
+- [[file:solutions-to-CSES.org][Solutions to CSES Problemset]] (Sep 28, 2025)
